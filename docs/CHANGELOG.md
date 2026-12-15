@@ -1,3 +1,12 @@
+## 未发布
+
+- 修复 `release/portable.txt` 漏打包 `web/go-policies.js` 导致独立便携包无法打开“策略与提示”子页的问题，并在发布清单单测中增加 `frontend/web/` 全量文件校验（#135）。
+- Go 网关 `/v1/responses` 兼容 `truncation: "auto"`，并合入同名/不同命名空间自定义与函数工具路由、工具选择校验及 `sequential_cutoff` 处理（#133、#141）。
+- `/v1/audio/speech`（TTS）支持按面板开关与 `stream_format: "audio"` 启用 PCM 流式音频直出，降低首包延迟（#140）。
+- 补齐 `WB_PANEL_LOOPBACK_OPEN` 本机环回面板在开启 Go 网关后 `/realm`、`/v1/models` 等目录与汇总接口的免密放行，同时保留外网请求的校验要求（#137）。
+- Go 网关启用独立 CodeArts 保活写的 `credits_remain` 余额快照，自动跳过 6 小时内确认 0 积分的账号（#139）。
+- 补全多出口模型共存在管理面板的「全部」出口视图，修正 Python `/v1/models?realm=all` 合并 `intl`/`cn`/`codearts`/`raccoon` 清单并保留 Key 模型过滤与单出口默认兼容性，修复 Go 网关小浣熊 `raccoon-*` 动态模型通配与自动选路下的全出口目录汇总（#138）。
+
 ## v2.7.3
 
 - M21–M30 增加独立网关断流恢复和用量待核对记录。配置读取遇到并发写入时短暂重试，失败时拒绝推理。

@@ -47,6 +47,7 @@ def panel_options(app):
         "enable_anthropic_messages": wb_settings.enable_anthropic_messages(app.ACCOUNTS_DIR),
         "tts_enabled": wb_settings.audio_enabled(app.ACCOUNTS_DIR, "tts"),
         "asr_enabled": wb_settings.audio_enabled(app.ACCOUNTS_DIR, "asr"),
+        "tts_stream_enabled": wb_settings.tts_stream_enabled(app.ACCOUNTS_DIR),
         "model_aliases": wb_settings.model_aliases(app.ACCOUNTS_DIR),
         "model_aliases_enabled": wb_settings.model_aliases_enabled(app.ACCOUNTS_DIR),
         "unified_models": wb_settings.unified_models(app.ACCOUNTS_DIR),
@@ -477,6 +478,13 @@ def _protocols_and_models(app, handler, payload, reply):
                 "invalid_request_error")
         reply[field] = wb_settings.set_audio_enabled(
             app.ACCOUNTS_DIR, kind, raw)
+    if "tts_stream_enabled" in payload:
+        raw = payload.get("tts_stream_enabled")
+        if not isinstance(raw, bool):
+            return handler._error(400, "tts_stream_enabled must be true or false",
+                                  "invalid_request_error")
+        reply["tts_stream_enabled"] = wb_settings.set_tts_stream_enabled(
+            app.ACCOUNTS_DIR, raw)
     if "model_aliases" in payload:
         try:
             cleaned = wb_settings.set_model_aliases(
