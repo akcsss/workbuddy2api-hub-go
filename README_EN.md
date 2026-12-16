@@ -20,7 +20,7 @@ Build from source until the first [Go release](https://github.com/niyouqianma/wo
 This project is for protocol research and personal use only. Use the official client whenever possible, do not log in with your primary account, do not share accounts, and do not use this for commercial resale.
 
 <p align="center">
-  <a href="https://github.com/niyouqianma/workbuddy2api-hub-go/releases"><img src="https://img.shields.io/badge/Source-v2.7.4-2496ED?style=flat-square" alt="Source 2.7.4"></a>
+  <a href="https://github.com/niyouqianma/workbuddy2api-hub-go/releases"><img src="https://img.shields.io/badge/Source-v2.7.5-2496ED?style=flat-square" alt="Source 2.7.5"></a>
   <img src="https://img.shields.io/badge/Python-3.9+-blue.svg?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/API-OpenAI_Compatible-412991?style=flat-square" alt="OpenAI API">
   <img src="https://img.shields.io/badge/Dual_Realm-Intl_&_CN-0DBD8B?style=flat-square" alt="Dual Realm">

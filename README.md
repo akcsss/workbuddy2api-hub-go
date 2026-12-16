@@ -22,7 +22,7 @@
 This project is for protocol research and personal use only. Prefer the official client, do not use your primary account, and do not resell or share access.
 
 <p align="center">
-  <a href="https://github.com/niyouqianma/workbuddy2api-hub-go/releases"><img src="https://img.shields.io/badge/Source-v2.7.4-2496ED?style=flat-square" alt="Source 2.7.4"></a>
+  <a href="https://github.com/niyouqianma/workbuddy2api-hub-go/releases"><img src="https://img.shields.io/badge/Source-v2.7.5-2496ED?style=flat-square" alt="Source 2.7.5"></a>
   <img src="https://img.shields.io/badge/Python-3.9+-blue.svg?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/API-OpenAI_Compatible-412991?style=flat-square" alt="OpenAI API">
   <img src="https://img.shields.io/badge/Dual_Realm-Intl_&_CN-0DBD8B?style=flat-square" alt="Dual Realm">
@@ -30,7 +30,7 @@ This project is for protocol research and personal use only. Prefer the official
   <img src="https://img.shields.io/badge/Maintenance-Resumed-0DBD8B?style=flat-square" alt="Maintenance resumed">
 </p>
 
-> **Go 独立项目** · [发布页](https://github.com/niyouqianma/workbuddy2api-hub-go/releases) · [反馈问题](https://github.com/niyouqianma/workbuddy2api-hub-go/issues)。当前源码版本为 2.7.4。首次发布前请从源码构建，发布后再使用下面的预构建镜像。旧版回退包来自原仓库。
+> **Go 独立项目** · [发布页](https://github.com/niyouqianma/workbuddy2api-hub-go/releases) · [反馈问题](https://github.com/niyouqianma/workbuddy2api-hub-go/issues)。当前源码版本为 2.7.5。首次发布前请从源码构建，发布后再使用下面的预构建镜像。旧版回退包来自原仓库。
 
 > **Go 内核用不了？** [查看切回 Python 及回退旧版的详细步骤](#go-内核无法使用时如何回退)。优先推荐 v2.6.1，也可选择 v2.4.1。
 

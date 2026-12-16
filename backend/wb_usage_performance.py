@@ -200,6 +200,10 @@ def perf_stats(sample=5000, realm=None, ttl=None, range=None, since=None, until=
         if hit is not None and (now - hit[0]) < ttl:
             return hit[1]
         data = app._perf_stats_incremental(key, key[0], r, lo, hi, stats=stats)
+        # Cap distinct custom time ranges even when the source never changes.
+        app._perf_cache.pop(key, None)
+        while len(app._perf_cache) >= 16:
+            app._perf_cache.pop(next(iter(app._perf_cache)))
         app._perf_cache[key] = (time.time(), data)
     return data
 
