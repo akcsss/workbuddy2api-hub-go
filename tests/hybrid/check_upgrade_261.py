@@ -1,7 +1,7 @@
 """Offline v2.6.1 -> current restore -> autonomous Go -> v2.6.1 readback.
 
 Run: python -B tests/hybrid/check_upgrade_261.py
-Requires a local v2.6.1 Git tag and the existing gateway binary. No release
+Requires the original v2.6.1 commit in the local Git object store and the existing gateway binary. No release
 archive, production data directory, Python gateway or external API is used.
 """
 import json
@@ -23,6 +23,7 @@ import wb_data_backup as backup
 auto = parent.auto
 ROOT = Path(__file__).resolve().parents[2]
 TAG = "v2.6.1"
+BASELINE_COMMIT = "e0518b73cfe6fead67fbe49b9aa231bf19f44ea5"
 
 # -I in a fresh interpreter for each direction: importing old and current
 # modules in the same process could silently mix their ledger implementations.
@@ -98,7 +99,7 @@ class Upgrade261(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.source = Path(tmp.name) / "original"
         archive = Path(tmp.name) / "source.zip"
-        subprocess.run(["git", "archive", "--format=zip", "--output", str(archive), TAG],
+        subprocess.run(["git", "archive", "--format=zip", "--output", str(archive), BASELINE_COMMIT],
                        cwd=ROOT, check=True, timeout=45,
                        env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0"))
         with zipfile.ZipFile(archive) as src:

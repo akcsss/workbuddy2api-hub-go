@@ -37,7 +37,11 @@ jobs:
       - name: Run isolated hybrid tests
         run: python -m unittest discover -s tests/hybrid -p 'test_*.py' -v
       - run: python tests/hybrid/faults.py -v
-      - run: python tests/hybrid/check_upgrade_261.py
+      - name: Verify the original v2.6.1 tag for offline backup readback
+        run: |
+          git fetch --no-tags --depth=1 https://github.com/niyouqianma/workbuddy2api-hub.git refs/tags/v2.6.1
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = e0518b73cfe6fead67fbe49b9aa231bf19f44ea5
+          python tests/hybrid/check_upgrade_261.py
       - name: Check out the frozen v2.6.1 baseline
         id: baseline
         uses: actions/checkout@v4
