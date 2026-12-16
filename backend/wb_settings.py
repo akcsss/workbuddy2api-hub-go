@@ -3606,6 +3606,24 @@ def set_daily_activity_enabled(accounts_dir, enabled):
     return enabled
 
 
+def intl_checkin_enabled(accounts_dir):
+    """Default on for new and upgraded installs. Never act on unreadable settings."""
+    settings = load(accounts_dir)
+    if "intl_checkin" in settings:
+        return settings["intl_checkin"] is True
+    return not settings_load_error(accounts_dir)
+
+
+def set_intl_checkin_enabled(accounts_dir, enabled):
+    """Persist the international daily check-in switch. Returns the boolean."""
+    enabled = bool(enabled)
+    with _lock:
+        data = load(accounts_dir)
+        data["intl_checkin"] = enabled
+        save(accounts_dir, data)
+    return enabled
+
+
 def daily_chat_web(accounts_dir):
     """Whether the intl daily check-in also opens a web-channel conversation.
 
