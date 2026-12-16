@@ -42,6 +42,7 @@ jobs:
         id: baseline
         uses: actions/checkout@v4
         with:
+          repository: niyouqianma/workbuddy2api-hub
           ref: e0518b73cfe6fead67fbe49b9aa231bf19f44ea5
           path: baseline261
           persist-credentials: false
@@ -139,7 +140,7 @@ jobs:
       - name: Verify Compose image selection without pulling
         run: |
           set -euo pipefail
-          [[ "$(WB_IMAGE='' docker compose -f docker-compose.yml config --images)" == ghcr.io/niyouqianma/workbuddy2api-hub:latest ]]
+          [[ "$(WB_IMAGE='' docker compose -f docker-compose.yml config --images)" == ghcr.io/niyouqianma/workbuddy2api-hub-go:latest ]]
           [[ "$(WB_IMAGE=wb-hybrid:test docker compose -f docker-compose.yml config --images)" == wb-hybrid:test ]]
           # A new bind mount would hide an existing anonymous subscription volume.
           for spec in docker-compose.yml docker-compose.build.yml; do
@@ -153,6 +154,7 @@ jobs:
       - name: Check out the frozen v2.6.1 data writer
         uses: actions/checkout@v4
         with:
+          repository: niyouqianma/workbuddy2api-hub
           ref: e0518b73cfe6fead67fbe49b9aa231bf19f44ea5
           path: baseline261
           persist-credentials: false

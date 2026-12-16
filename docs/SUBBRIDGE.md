@@ -23,7 +23,7 @@
 ```yaml
 services:
   wb-proxy:
-    image: ghcr.io/niyouqianma/workbuddy2api-hub:latest
+    image: ghcr.io/niyouqianma/workbuddy2api-hub-go:latest
     volumes:
       - ./accounts:/app/accounts
       - ./usage:/app/usage

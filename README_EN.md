@@ -1,4 +1,6 @@
-# WorkBuddy2API-Hub — Multi-Account Gateway for International & China Editions
+# WorkBuddy2API-Hub-go — Multi-Account Gateway for International & China Editions
+
+Build from source until the first [Go release](https://github.com/niyouqianma/workbuddy2api-hub-go/releases). Legacy rollback packages come from the original repository.
 
 [简体中文](README.md) | **English**
 
@@ -18,7 +20,7 @@
 This project is for protocol research and personal use only. Use the official client whenever possible, do not log in with your primary account, do not share accounts, and do not use this for commercial resale.
 
 <p align="center">
-  <a href="https://github.com/niyouqianma/workbuddy2api-hub/releases"><img src="https://img.shields.io/badge/Release-v2.7.3-2496ED?style=flat-square" alt="Version 2.7.3"></a>
+  <a href="https://github.com/niyouqianma/workbuddy2api-hub-go/releases"><img src="https://img.shields.io/badge/Source-v2.7.4-2496ED?style=flat-square" alt="Source 2.7.4"></a>
   <img src="https://img.shields.io/badge/Python-3.9+-blue.svg?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/API-OpenAI_Compatible-412991?style=flat-square" alt="OpenAI API">
   <img src="https://img.shields.io/badge/Dual_Realm-Intl_&_CN-0DBD8B?style=flat-square" alt="Dual Realm">
@@ -52,7 +54,7 @@ If you need the older Python application, try [**v2.6.1**](https://github.com/ni
 1. Pause automatic updates, drain requests and stop the gateway. Save the complete current data directory, all mounted volumes, Compose configuration and `.env`. Restoring a snapshot will omit later changes. If you lack a compatible backup, prefer switching engines.
 2. On Windows, extract the older release into a separate directory, restore a working copy of its matching data and run `start-wb-proxy.bat`.
 3. In Docker, pin `ghcr.io/niyouqianma/workbuddy2api-hub:v2.6.1` or `ghcr.io/niyouqianma/workbuddy2api-hub:v2.4.1`. Point the mounts at copies of the old data, keep your ports, and use the image's default entrypoint. Run `docker compose pull wb-proxy`, then `docker compose up -d --no-build wb-proxy`. Never share writable storage between instances.
-4. Check the version, accounts, key permissions, usage history and streaming responses before resuming traffic. Keep both backups. See the [rollback guide](https://github.com/niyouqianma/workbuddy2api-hub/blob/v2.7.3/docs/hybrid/Upgrade-2.7.0.md).
+4. Check the version, accounts, key permissions, usage history and streaming responses before resuming traffic. Keep both backups. See the [rollback guide](https://github.com/niyouqianma/workbuddy2api-hub-go/blob/main/docs/hybrid/Upgrade-2.7.0.md).
 
 ---
 
@@ -75,10 +77,10 @@ Prebuilt multi-arch images are published on GHCR, so no local build is needed.
 
 ```bash
 # Official GitHub source:
-curl -fsSL https://raw.githubusercontent.com/niyouqianma/workbuddy2api-hub/main/quick-deploy.sh | bash
+curl -fsSL https://raw.githubusercontent.com/niyouqianma/workbuddy2api-hub-go/main/quick-deploy.sh | bash
 
 # Mainland China / NAS mirror:
-curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/niyouqianma/workbuddy2api-hub/main/quick-deploy.sh | sudo bash
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/niyouqianma/workbuddy2api-hub-go/main/quick-deploy.sh | sudo bash
 ```
 
 > For public-facing setups or reverse proxies, pass `WB_DEPLOY_MODE=public` before `bash` and terminate TLS with Nginx, Caddy, or Cloudflare Tunnel.
@@ -88,7 +90,7 @@ curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/niyouqianma/wo
 ```yaml
 services:
   wb-proxy:
-    image: ghcr.io/niyouqianma/workbuddy2api-hub:latest
+    image: ghcr.io/niyouqianma/workbuddy2api-hub-go:latest
     container_name: wb-proxy
     restart: unless-stopped
     ports:
@@ -293,7 +295,7 @@ python -X utf8 tests/run_all.py realm      # Run suites matching "realm"
 
 ## 7. Changelog
 
-See [**docs/CHANGELOG.md**](https://github.com/niyouqianma/workbuddy2api-hub/blob/main/docs/CHANGELOG.md) for this release and the full version history.
+See [**docs/CHANGELOG.md**](https://github.com/niyouqianma/workbuddy2api-hub-go/blob/main/docs/CHANGELOG.md) for this release and the full version history.
 
 ---
 
@@ -332,7 +334,7 @@ This project is provided strictly for protocol research and personal development
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#niyouqianma/workbuddy2api-hub&Date">
-    <img src="https://api.star-history.com/svg?repos=niyouqianma/workbuddy2api-hub&type=Date" alt="Star History Chart" width="760">
+  <a href="https://star-history.com/#niyouqianma/workbuddy2api-hub-go&Date">
+    <img src="https://api.star-history.com/svg?repos=niyouqianma/workbuddy2api-hub-go&type=Date" alt="Star History Chart" width="760">
   </a>
 </p>

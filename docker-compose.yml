@@ -5,7 +5,7 @@ services:
   wb-proxy:
     # 追最新稳定版用 :latest；想固定版本可换成具体版本号（如 :v1.6.11）
     # WB_IMAGE=wb-hybrid:test docker compose up -d
-    image: "${WB_IMAGE:-ghcr.io/niyouqianma/workbuddy2api-hub:latest}"
+    image: "${WB_IMAGE:-ghcr.io/niyouqianma/workbuddy2api-hub-go:latest}"
     container_name: wb-proxy
     restart: unless-stopped
     stop_grace_period: 45s

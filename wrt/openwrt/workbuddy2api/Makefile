@@ -21,7 +21,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=workbuddy2api
-PKG_VERSION:=2.7.3
+PKG_VERSION:=2.7.4
 PKG_RELEASE:=1
 
 PKG_LICENSE:=MIT
@@ -55,7 +55,7 @@ define Package/workbuddy2api
   SECTION:=net
   CATEGORY:=Network
   TITLE:=WorkBuddy multi-account gateway with OpenAI-compatible API
-  URL:=https://github.com/niyouqianma/workbuddy2api-hub
+  URL:=https://github.com/niyouqianma/workbuddy2api-hub-go
   DEPENDS:=+python3-light +python3-logging +python3-urllib +python3-uuid +python3-openssl +python3-sqlite3 +python3-codecs
   PKGARCH:=all
 endef

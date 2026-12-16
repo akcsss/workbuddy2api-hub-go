@@ -58,7 +58,7 @@ if Path(sys.argv[0]).name == "wb_update_apply.py":
     original = urllib.request.urlopen
     def local(req, *args, **kw):
         if isinstance(req, urllib.request.Request):
-            prefix = "https://github.com/niyouqianma/workbuddy2api-hub/releases/download/v2.6.2/"
+            prefix = "https://github.com/niyouqianma/workbuddy2api-hub-go/releases/download/v2.6.2/"
             name = req.full_url.removeprefix(prefix)
             if name not in ("workbuddy2api-hub-v2.6.2.zip", "SHA256SUMS"):
                 raise OSError("unexpected asset")
