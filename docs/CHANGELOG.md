@@ -1,5 +1,10 @@
 ## 未发布
 
+- Go 网关接入上游 PR 与风控/超时深度修复（#142–#147）：
+  - `deep_provider.go` 对齐 `upstream` 超时设置（不再硬编码 60s/180s，避免长思考/大上下文 504），小浣熊请求禁用 Keep-Alive 复用（#142、#143）。
+  - 同步落盘 CodeArts / 小浣熊动态发现目录 `accounts/{realm}/provider-catalog.json` 给 Go 网关热加载，同时沿用禁用与不可用过滤（#144）。
+  - CodeArts / 小浣熊通道支持 429 与瞬时 5xx 自动切号 failover 重试，小浣熊接入 `CONTEXT_GUARD` 上下文护栏、延迟观测、`Retry-After` 退避与上游错误摘要日志（#146、#147）。
+  - **小浣熊 `[200109]` 429 风控与全冷却体验优化（#145）**：Go 网关透传并落盘非 200 上游错误正文与 `error_code`（`events.message` / `events.error_code`），识别小浣熊 `[200109]` 后施加 2 小时账号级保护性冷却并同步 Python 侧信号识别，全候选号冷却时快速返回 429 剩余冷却提示而非盲等 30s，同时在 Go 调度器落地小浣熊等通道的单账号并发上限（`max_concurrent`）。
 - 修复 `release/portable.txt` 漏打包 `web/go-policies.js` 导致独立便携包无法打开“策略与提示”子页的问题，并在发布清单单测中增加 `frontend/web/` 全量文件校验（#135）。
 - Go 网关 `/v1/responses` 兼容 `truncation: "auto"`，并合入同名/不同命名空间自定义与函数工具路由、工具选择校验及 `sequential_cutoff` 处理（#133、#141）。
 - `/v1/audio/speech`（TTS）支持按面板开关与 `stream_format: "audio"` 启用 PCM 流式音频直出，降低首包延迟（#140）。
